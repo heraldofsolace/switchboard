@@ -4,4 +4,16 @@ class EnvironmentFeatureFlag < ApplicationRecord
 
   has_many :flag_rules, dependent: :destroy
   has_many :flag_audit_events, dependent: :destroy
+
+  validates :enabled, inclusion: { in: [ true, false ] }
+  validates :rollout,
+            numericality: {
+              only_integer: true,
+              greater_than_or_equal_to: 0,
+              less_than_or_equal_to: 100
+            }
+
+  def fully_enabled?
+    enabled && rollout == 100
+  end
 end

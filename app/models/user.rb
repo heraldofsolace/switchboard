@@ -5,4 +5,5 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable, :confirmable, reconfirmable: true
 
   belongs_to :account
+  validates :account, presence: true
 end
