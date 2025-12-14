@@ -17,4 +17,18 @@ class FlagRule < ApplicationRecord
             numericality: { only_integer: true }
 
   default_scope { order(priority: :asc) }
+
+  def matches?(context)
+    candidate = context[rule_type.to_sym]
+    return false if candidate.blank?
+  
+    case operator
+    when "equals"
+      candidate.to_s == value
+    when "contains"
+      candidate.to_s.include?(value)
+    else
+      false
+    end
+  end
 end

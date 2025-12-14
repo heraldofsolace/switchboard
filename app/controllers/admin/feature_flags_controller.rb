@@ -39,7 +39,32 @@ module Admin
       status: :see_other
     end
 
+    def simulate
+      project     = @current_account.projects.find(params[:project_id])
+      environment = project.environments.find(params[:environment_id])
+      flag        = project.feature_flags.find(params[:id])
+    
+      result = Switchboard::FeatureFlags::Evaluator.call(
+        project_key: project.key,
+        environment_key: environment.key,
+        flag_key: flag.key,
+        context: simulator_params
+      )
+    
+      render json: {
+        value: result.value,
+        reason: result.reason,
+        rule: result.rule,
+        rollout: result.rollout,
+        bucket: result.bucket
+      }
+    end
+    
     private
+    
+    def simulator_params
+      params.fetch(:context, {}).permit!.to_h
+    end
 
     def set_project
       @project = @current_account.projects.find(params[:project_id])

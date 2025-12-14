@@ -1,7 +1,14 @@
 module Switchboard
   module FeatureFlags
     class Evaluator
-      Result = Struct.new(:value, :reason, keyword_init: true)
+      Result = Struct.new(
+        :value,
+        :reason,
+        :rule,
+        :rollout,
+        :bucket,
+        keyword_init: true
+      )
 
       def self.call(...)
         new(...).call
@@ -31,14 +38,18 @@ module Switchboard
 
       attr_reader :project_key, :environment_key, :flag_key, :context
 
+      # -------------------------
+      # Lookup
+      # -------------------------
+
       def env_flag
         @env_flag ||= EnvironmentFeatureFlag
           .joins(environment: :project)
           .joins(:feature_flag)
           .find_by(
-            projects: { key: project_key },
+            projects:     { key: project_key },
             environments: { key: environment_key },
-            feature_flags: { key: flag_key }
+            feature_flags:{ key: flag_key }
           )
       end
 
@@ -51,8 +62,18 @@ module Switchboard
       # -------------------------
 
       def evaluate_rules
-        env_flag.flag_rules.each do |rule|
-          return enabled(:rule_match) if rule_matches?(rule)
+        env_flag.flag_rules.order(priority: :asc).each do |rule|
+          next unless rule_matches?(rule)
+
+          return enabled(
+            :rule_match,
+            rule: {
+              id:       rule.id,
+              type:     rule.rule_type,
+              operator: rule.operator,
+              value:    rule.value
+            }
+          )
         end
 
         nil
@@ -60,14 +81,38 @@ module Switchboard
 
       def evaluate_rollout
         return nil if env_flag.rollout.zero?
-        return enabled(:rollout) if env_flag.rollout == 100
-        return enabled(:rollout) if in_rollout_bucket?
 
-        disabled(:rollout_excluded)
+        if env_flag.rollout == 100
+          return enabled(
+            :rollout_included,
+            rollout: 100,
+            bucket: 0
+          )
+        end
+
+        return disabled(:missing_context) unless context[:user_id]
+
+        if bucket < env_flag.rollout
+          enabled(
+            :rollout_included,
+            rollout: env_flag.rollout,
+            bucket: bucket
+          )
+        else
+          disabled(
+            :rollout_excluded,
+            rollout: env_flag.rollout,
+            bucket: bucket
+          )
+        end
       end
 
       def fallback
-        env_flag.enabled ? enabled(:enabled) : disabled(:disabled)
+        if env_flag.enabled
+          enabled(:enabled)
+        else
+          disabled(:disabled)
+        end
       end
 
       # -------------------------
@@ -75,14 +120,14 @@ module Switchboard
       # -------------------------
 
       def rule_matches?(rule)
-        value = context[rule.rule_type.to_sym]
-        return false if value.nil?
+        candidate = context[rule.rule_type.to_sym]
+        return false if candidate.blank?
 
         case rule.operator
         when "equals"
-          value.to_s == rule.value
+          candidate.to_s == rule.value
         when "contains"
-          value.to_s.include?(rule.value)
+          candidate.to_s.include?(rule.value)
         else
           false
         end
@@ -91,12 +136,6 @@ module Switchboard
       # -------------------------
       # Rollout logic
       # -------------------------
-
-      def in_rollout_bucket?
-        return false unless context[:user_id]
-
-        bucket < env_flag.rollout
-      end
 
       def bucket
         @bucket ||= begin
@@ -109,12 +148,20 @@ module Switchboard
       # Helpers
       # -------------------------
 
-      def enabled(reason)
-        Result.new(value: true, reason: reason)
+      def enabled(reason, **meta)
+        Result.new(
+          value: true,
+          reason: reason,
+          **meta
+        )
       end
 
-      def disabled(reason)
-        Result.new(value: false, reason: reason)
+      def disabled(reason, **meta)
+        Result.new(
+          value: false,
+          reason: reason,
+          **meta
+        )
       end
     end
   end

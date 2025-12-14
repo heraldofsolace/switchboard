@@ -185,6 +185,50 @@
       <% end %>
   </section>
 
+  <section class="rounded-xl border border-zinc-800 bg-zinc-900 p-6 space-y-4"
+         data-controller="simulator" data-simulator-url-value="<%= simulate_admin_project_environment_feature_flag_path(
+      @project, @environment, @env_flag.feature_flag
+    ) %>">
+
+  <div class="flex items-center justify-between">
+    <h2 class="font-medium">Simulator</h2>
+    <span class="text-xs text-zinc-500">No changes are saved</span>
+  </div>
+
+  <form
+    data-action="submit->simulator#run"
+    class="space-y-4">
+
+    <div class="grid grid-cols-2 gap-4">
+      <input
+        type="text"
+        name="context[user_id]"
+        placeholder="user_id"
+        class="rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm" />
+
+      <input
+        type="email"
+        name="context[email]"
+        placeholder="email"
+        class="rounded border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm" />
+    </div>
+
+    <button
+      type="submit"
+      class="rounded bg-indigo-600 px-4 py-2 text-sm transition hover:bg-indigo-500">
+      Run simulation
+    </button>
+  </form>
+
+  <!-- Result -->
+  <pre
+    data-simulator-target="output"
+    class="hidden rounded border border-zinc-800 bg-zinc-950 p-4 text-xs text-zinc-300 overflow-x-auto">
+  </pre>
+
+</section>
+
+
   <%= render "shared/audit_panel" %>
 
 </div>
