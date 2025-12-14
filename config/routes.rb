@@ -18,7 +18,15 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :projects, only: [ :index, :show ] do
       resources :environments, only: [] do
-        resources :feature_flags, only: [ :index, :show, :update ]
+        resources :feature_flags, only: [ :index, :show ]
+      end
+    end
+
+    resources :projects, only: [] do
+      resources :environments, only: [] do
+        resources :environment_feature_flags, only: [] do
+          resources :flag_rules, only: [ :create, :update, :destroy ]
+        end
       end
     end
   end

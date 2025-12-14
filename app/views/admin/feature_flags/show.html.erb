@@ -1,93 +1,90 @@
-<div data-controller="audit">
+<div data-controller="rule-editor audit" class="max-w-3xl mx-auto space-y-8">
 
-  <div class="max-w-3xl mx-auto space-y-8">
-
-  <!-- Header -->
-  <div class="flex items-center justify-between">
+  <!-- ================= Header ================= -->
+  <header class="flex items-center justify-between">
     <div>
       <h1 class="text-2xl font-semibold tracking-tight">
         <%= @env_flag.feature_flag.key %>
       </h1>
-      <p class="text-sm text-zinc-400 mt-1">
+      <p class="mt-1 text-sm text-zinc-400">
         <%= @environment.name %> environment
       </p>
     </div>
 
-    <% if @environment.protected %>
-      <span class="text-xs px-3 py-1 rounded-full
-                   bg-red-500/10 text-red-400 border border-red-500/20">
-        Protected
-      </span>
-    <% end %>
-    <button type="button"
+    <div class="flex items-center gap-4">
+      <% if @environment.protected %>
+        <span class="rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1 text-xs text-red-400">
+          Protected
+        </span>
+      <% end %>
+
+      <button
+        type="button"
         data-action="audit#open"
-        class="text-sm text-zinc-400 hover:text-zinc-200 transition">
-  View activity
-</button>
-  </div>
+        class="text-sm text-zinc-400 transition hover:text-zinc-200">
+        View activity
+      </button>
+    </div>
+  </header>
 
-  <!-- Status Card -->
-  <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 space-y-6">
+  <!-- ================= Status Card ================= -->
+  <section class="space-y-6 rounded-xl border border-zinc-800 bg-zinc-900 p-6">
 
-    <!-- Toggle -->
-    <div class="flex items-center justify-between" data-controller="confirm">
+    <!-- -------- Flag Toggle -------- -->
+    <div data-controller="confirm" class="flex items-center justify-between">
       <div>
         <div class="font-medium">Flag status</div>
-        <div class="text-sm text-zinc-400">
+        <p class="text-sm text-zinc-400">
           Enable or disable this flag
-        </div>
+        </p>
       </div>
 
       <%= form_with model: @env_flag,
-          url: admin_project_environment_feature_flag_path(
-            @project, @environment, @env_flag
-          ),
+          url: admin_project_environment_feature_flag_path(@project, @environment, @env_flag),
           method: :patch,
           data: { turbo_frame: "_top" } do |f| %>
 
-        <label class="relative inline-flex items-center cursor-pointer">
+        <label class="relative inline-flex cursor-pointer items-center">
           <%= f.check_box :enabled,
-              class: "sr-only peer",
+              class: "peer sr-only",
               data: {
-                action: (@environment.protected ? "change->confirm#open" : "change->this.form.requestSubmit()")
-            } %>
+                action: @environment.protected ?
+                  "change->confirm#open" :
+                  "change->this.form.requestSubmit()"
+              } %>
 
-          <div class="w-11 h-6 bg-zinc-700 rounded-full peer
-                      peer-checked:bg-indigo-600
-                      transition-all duration-200
-                      after:content-['']
-                      after:absolute after:top-0.5 after:left-0.5
-                      after:bg-white after:rounded-full after:h-5 after:w-5
-                      after:transition-all
-                      peer-checked:after:translate-x-5">
-          </div>
+          <span class="h-6 w-11 rounded-full bg-zinc-700 transition peer-checked:bg-indigo-600
+                       after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5
+                       after:rounded-full after:bg-white after:transition
+                       peer-checked:after:translate-x-5">
+          </span>
         </label>
 
         <%= f.hidden_field :updated_by_id, value: current_user.id %>
       <% end %>
+
       <% if @environment.protected %>
-    <%= render "shared/confirmation_modal" %>
-  <% end %>
+        <%= render "shared/confirmation_modal" %>
+      <% end %>
     </div>
 
-    <!-- Rollout -->
-    <div class="space-y-3" data-controller="confirm">
+    <!-- -------- Rollout -------- -->
+    <div data-controller="confirm" class="space-y-3">
       <div class="flex items-center justify-between">
         <div>
           <div class="font-medium">Rollout percentage</div>
-          <div class="text-sm text-zinc-400">
+          <p class="text-sm text-zinc-400">
             Percentage of users who see this feature
-          </div>
+          </p>
         </div>
-        <div class="text-sm font-mono text-zinc-300">
+
+        <div class="font-mono text-sm text-zinc-300">
           <span id="rollout-value"><%= @env_flag.rollout %></span>%
         </div>
       </div>
 
       <%= form_with model: @env_flag,
-          url: admin_project_environment_feature_flag_path(
-            @project, @environment, @env_flag
-          ),
+          url: admin_project_environment_feature_flag_path(@project, @environment, @env_flag),
           method: :patch,
           data: { controller: "rollout" } do |f| %>
 
@@ -101,43 +98,94 @@
         <%= f.hidden_field :updated_by_id, value: current_user.id %>
 
         <div class="mt-4">
-         <%= f.submit "Apply rollout",
-            class: "px-4 py-2 rounded-lg bg-zinc-800
-                hover:bg-zinc-700 transition text-sm",
-            data: (
-                @environment.protected ?
-                { action: "click->confirm#open" } :
-                    {}
-            ) %>
-
+          <%= f.submit "Apply rollout",
+              class: "rounded-lg bg-zinc-800 px-4 py-2 text-sm transition hover:bg-zinc-700",
+              data: (@environment.protected ? { action: "click->confirm#open" } : {}) %>
         </div>
       <% end %>
+
       <% if @environment.protected %>
-    <%= render "shared/confirmation_modal" %>
-  <% end %>
+        <%= render "shared/confirmation_modal" %>
+      <% end %>
     </div>
-  </div>
+  </section>
 
-  <!-- Rules (Read-only for now) -->
-  <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6">
-    <h2 class="font-medium mb-4">Targeting rules</h2>
+  <!-- ================= Rules ================= -->
+  <section data-controller="confirm"
+           class="space-y-4 rounded-xl border border-zinc-800 bg-zinc-900 p-6">
 
-    <% if @env_flag.flag_rules.any? %>
-      <ul class="space-y-2 text-sm text-zinc-300">
-        <% @env_flag.flag_rules.each do |rule| %>
-          <li class="flex items-center gap-2">
-            <span class="text-zinc-400"><%= rule.rule_type %></span>
-            <span class="text-zinc-500"><%= rule.operator %></span>
-            <span class="font-mono"><%= rule.value %></span>
-          </li>
-        <% end %>
-      </ul>
-    <% else %>
+    <div class="flex items-center justify-between">
+      <h2 class="font-medium">Targeting rules</h2>
+
+      <button
+        type="button"
+        data-action="rule-editor#open"
+        class="text-sm text-indigo-400 transition hover:text-indigo-300">
+        + Add rule
+      </button>
+    </div>
+
+    <% @env_flag.flag_rules.each do |rule| %>
+      <div class="flex items-center justify-between rounded border border-zinc-800 bg-zinc-950 p-3 text-sm">
+        <div class="flex gap-2 font-mono text-zinc-300">
+          <span><%= rule.rule_type %></span>
+          <span class="text-zinc-500"><%= rule.operator %></span>
+          <span><%= rule.value %></span>
+        </div>
+
+        <%= button_to "Delete",
+            admin_project_environment_environment_feature_flag_flag_rule_path(
+              @project, @environment, @env_flag, rule
+            ),
+            method: :delete,
+            data: (@environment.protected ? { action: "click->confirm#open" } : {}),
+            class: "text-xs text-red-400 transition hover:text-red-300" %>
+      </div>
+    <% end %>
+
+    <% if @env_flag.flag_rules.empty? %>
       <p class="text-sm text-zinc-500">No rules defined</p>
     <% end %>
-  </div>
+
+    <!-- -------- Add Rule Form -------- -->
+    <div data-rule-editor-target="form"
+         class="mt-4 hidden rounded border border-zinc-800 bg-zinc-950 p-4">
+
+      <%= form_with model: [:admin, @project, @environment, @env_flag, FlagRule.new] do |f| %>
+
+        <div class="mb-3 grid grid-cols-3 gap-3">
+          <%= f.select :rule_type, FlagRule.rule_types.keys,
+              {}, class: "rounded border border-zinc-800 bg-zinc-900 text-sm" %>
+
+          <%= f.select :operator, FlagRule.operators.keys,
+              {}, class: "rounded border border-zinc-800 bg-zinc-900 text-sm" %>
+
+          <%= f.text_field :value,
+              placeholder: "value",
+              class: "rounded border border-zinc-800 bg-zinc-900 text-sm" %>
+        </div>
+
+        <%= f.hidden_field :priority, value: @env_flag.flag_rules.count %>
+
+        <div class="flex justify-end gap-3">
+          <button
+            type="button"
+            data-action="rule-editor#close"
+            class="text-sm text-zinc-400 transition hover:text-zinc-200">
+            Cancel
+          </button>
+
+          <%= f.submit "Add rule",
+              class: "rounded bg-indigo-600 px-3 py-1.5 text-sm transition hover:bg-indigo-500" %>
+        </div>
+      <% end %>
+    </div>
+    <% if @environment.protected %>
+        <%= render "shared/confirmation_modal" %>
+      <% end %>
+  </section>
+
+  <%= render "shared/audit_panel" %>
 
 </div>
-<%= render "shared/audit_panel" %>
 
-</div>
