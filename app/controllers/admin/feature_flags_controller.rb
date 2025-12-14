@@ -24,6 +24,15 @@ module Admin
               .permit(:enabled, :rollout, :updated_by_id)
       )
 
+      FlagAuditEvent.create!(
+        environment_feature_flag: @env_flag,
+        actor: current_user,
+        action: "updated",
+        before_state: @env_flag.previous_changes.transform_values(&:first),
+        after_state: @env_flag.previous_changes.transform_values(&:last)
+      )
+
+
       redirect_to admin_project_environment_feature_flag_path(
         @project, @environment, @env_flag
       ), notice: "Flag updated",

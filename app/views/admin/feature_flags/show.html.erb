@@ -1,4 +1,4 @@
-<div>
+<div data-controller="audit">
 
   <div class="max-w-3xl mx-auto space-y-8">
 
@@ -19,6 +19,11 @@
         Protected
       </span>
     <% end %>
+    <button type="button"
+        data-action="audit#open"
+        class="text-sm text-zinc-400 hover:text-zinc-200 transition">
+  View activity
+</button>
   </div>
 
   <!-- Status Card -->
@@ -133,5 +138,6 @@
   </div>
 
 </div>
+<%= render "shared/audit_panel" %>
 
 </div>

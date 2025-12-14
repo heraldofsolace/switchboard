@@ -1,0 +1,65 @@
+<div
+     data-audit-target="panel"
+     class="fixed inset-y-0 right-0 z-50 w-full max-w-md
+            bg-zinc-900 border-l border-zinc-800
+            transform translate-x-full
+            transition-transform duration-300 ease-out">
+
+  <!-- Header -->
+  <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
+    <h2 class="font-medium text-zinc-100">
+      Activity
+    </h2>
+
+    <button type="button"
+            data-action="audit#close"
+            class="text-zinc-400 hover:text-zinc-200 transition">
+      ✕
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div class="px-6 py-4 space-y-4 overflow-y-auto h-full">
+    <% @env_flag.flag_audit_events
+         .order(created_at: :desc)
+         .each do |event| %>
+
+      <div class="text-sm text-zinc-300">
+        <div class="flex items-center justify-between">
+          <span class="font-medium text-zinc-200">
+            <%= event.actor.email %>
+          </span>
+          <span class="text-xs text-zinc-500">
+            <%= time_ago_in_words(event.created_at) %> ago
+          </span>
+        </div>
+
+        <div class="mt-1 text-zinc-400">
+          <%= event.action.humanize %>
+        </div>
+
+        <% if event.before_state && event.after_state %>
+          <div class="mt-2 text-xs font-mono bg-zinc-950
+                      border border-zinc-800 rounded p-2">
+            <div>
+              <span class="text-red-400">–</span>
+              <%= event.before_state %>
+            </div>
+            <div>
+              <span class="text-green-400">+</span>
+              <%= event.after_state %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <hr class="border-zinc-800">
+    <% end %>
+
+    <% if @env_flag.flag_audit_events.empty? %>
+      <p class="text-sm text-zinc-500">
+        No activity yet
+      </p>
+    <% end %>
+  </div>
+</div>
