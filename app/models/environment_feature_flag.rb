@@ -2,6 +2,8 @@ class EnvironmentFeatureFlag < ApplicationRecord
   belongs_to :environment
   belongs_to :feature_flag
 
+  belongs_to :updated_by, class_name: "User"
+
   has_many :flag_rules, dependent: :destroy
   has_many :flag_audit_events, dependent: :destroy
 

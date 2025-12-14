@@ -3,6 +3,6 @@ FactoryBot.define do
     project { nil }
     key { "MyString" }
     description { "MyText" }
-    archived_at { "2025-12-14 18:35:57" }
+    archived_at { nil }
   end
 end

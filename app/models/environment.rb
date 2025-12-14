@@ -10,5 +10,5 @@ class Environment < ApplicationRecord
             format: { with: /\A[a-z0-9_]+\z/ },
             uniqueness: { scope: :project_id }
 
-  scope :protected, -> { where(protected: true) }
+  scope :protected_envs, -> { where(protected: true) }
 end
