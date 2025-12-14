@@ -1,0 +1,137 @@
+<div>
+
+  <div class="max-w-3xl mx-auto space-y-8">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">
+        <%= @env_flag.feature_flag.key %>
+      </h1>
+      <p class="text-sm text-zinc-400 mt-1">
+        <%= @environment.name %> environment
+      </p>
+    </div>
+
+    <% if @environment.protected %>
+      <span class="text-xs px-3 py-1 rounded-full
+                   bg-red-500/10 text-red-400 border border-red-500/20">
+        Protected
+      </span>
+    <% end %>
+  </div>
+
+  <!-- Status Card -->
+  <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6 space-y-6">
+
+    <!-- Toggle -->
+    <div class="flex items-center justify-between" data-controller="confirm">
+      <div>
+        <div class="font-medium">Flag status</div>
+        <div class="text-sm text-zinc-400">
+          Enable or disable this flag
+        </div>
+      </div>
+
+      <%= form_with model: @env_flag,
+          url: admin_project_environment_feature_flag_path(
+            @project, @environment, @env_flag
+          ),
+          method: :patch,
+          data: { turbo_frame: "_top" } do |f| %>
+
+        <label class="relative inline-flex items-center cursor-pointer">
+          <%= f.check_box :enabled,
+              class: "sr-only peer",
+              data: {
+                action: (@environment.protected ? "change->confirm#open" : "change->this.form.requestSubmit()")
+            } %>
+
+          <div class="w-11 h-6 bg-zinc-700 rounded-full peer
+                      peer-checked:bg-indigo-600
+                      transition-all duration-200
+                      after:content-['']
+                      after:absolute after:top-0.5 after:left-0.5
+                      after:bg-white after:rounded-full after:h-5 after:w-5
+                      after:transition-all
+                      peer-checked:after:translate-x-5">
+          </div>
+        </label>
+
+        <%= f.hidden_field :updated_by_id, value: current_user.id %>
+      <% end %>
+      <% if @environment.protected %>
+    <%= render "shared/confirmation_modal" %>
+  <% end %>
+    </div>
+
+    <!-- Rollout -->
+    <div class="space-y-3" data-controller="confirm">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="font-medium">Rollout percentage</div>
+          <div class="text-sm text-zinc-400">
+            Percentage of users who see this feature
+          </div>
+        </div>
+        <div class="text-sm font-mono text-zinc-300">
+          <span id="rollout-value"><%= @env_flag.rollout %></span>%
+        </div>
+      </div>
+
+      <%= form_with model: @env_flag,
+          url: admin_project_environment_feature_flag_path(
+            @project, @environment, @env_flag
+          ),
+          method: :patch,
+          data: { controller: "rollout" } do |f| %>
+
+        <%= f.range_field :rollout,
+            min: 0,
+            max: 100,
+            value: @env_flag.rollout,
+            data: { rollout_target: "input" },
+            class: "w-full accent-indigo-500" %>
+
+        <%= f.hidden_field :updated_by_id, value: current_user.id %>
+
+        <div class="mt-4">
+         <%= f.submit "Apply rollout",
+            class: "px-4 py-2 rounded-lg bg-zinc-800
+                hover:bg-zinc-700 transition text-sm",
+            data: (
+                @environment.protected ?
+                { action: "click->confirm#open" } :
+                    {}
+            ) %>
+
+        </div>
+      <% end %>
+      <% if @environment.protected %>
+    <%= render "shared/confirmation_modal" %>
+  <% end %>
+    </div>
+  </div>
+
+  <!-- Rules (Read-only for now) -->
+  <div class="bg-zinc-900 rounded-xl border border-zinc-800 p-6">
+    <h2 class="font-medium mb-4">Targeting rules</h2>
+
+    <% if @env_flag.flag_rules.any? %>
+      <ul class="space-y-2 text-sm text-zinc-300">
+        <% @env_flag.flag_rules.each do |rule| %>
+          <li class="flex items-center gap-2">
+            <span class="text-zinc-400"><%= rule.rule_type %></span>
+            <span class="text-zinc-500"><%= rule.operator %></span>
+            <span class="font-mono"><%= rule.value %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="text-sm text-zinc-500">No rules defined</p>
+    <% end %>
+  </div>
+
+</div>
+
+</div>

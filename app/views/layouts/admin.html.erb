@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Switchboard</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-zinc-950 text-zinc-100 antialiased">
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur bg-zinc-950/70 border-b border-zinc-800">
+      <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+        <div class="font-semibold tracking-tight text-zinc-100">
+          Switchboard
+        </div>
+
+        <div class="flex items-center gap-4 text-sm text-zinc-400">
+          <span><%= current_user.email %></span>
+          <%= link_to "Log out",
+              destroy_user_session_path,
+              method: :delete,
+              class: "hover:text-zinc-100 transition" %>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

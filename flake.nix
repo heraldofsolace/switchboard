@@ -75,6 +75,10 @@
             process-compose.depends_on.redis.condition = "process_healthy";
           };
 
+          processes.mailcatcher = {
+            exec = "mailcatcher --foreground";
+          };
+
           processes.rails = {
             exec = "bin/rails s";
             process-compose.depends_on.postgres.condition = "process_healthy";

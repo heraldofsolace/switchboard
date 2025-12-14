@@ -1,0 +1,16 @@
+<div class="flex items-center justify-between mb-8">
+  <h1 class="text-2xl font-semibold tracking-tight">
+    <%= @project.name %>
+  </h1>
+</div>
+
+<div class="flex gap-2 mb-10">
+  <% @environments.each do |env| %>
+    <%= link_to env.name,
+        admin_project_environment_feature_flags_path(@project, env),
+        class: "px-4 py-2 rounded-lg text-sm
+                bg-zinc-900 border border-zinc-800
+                hover:bg-zinc-800
+                transition" %>
+  <% end %>
+</div>

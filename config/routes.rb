@@ -1,12 +1,28 @@
 Rails.application.routes.draw do
   root "home#index"
-  devise_for :users
+  devise_for :users,
+  controllers: {
+    sessions: "users/sessions",
+    registrations: "users/registrations",
+    passwords: "users/passwords",
+    confirmations: "users/confirmations"
+  }
 
   namespace :api do
     namespace :v1 do
       post "flags/evaluate", to: "flags#evaluate"
     end
   end
+
+  # config/routes.rb
+  namespace :admin do
+    resources :projects, only: [ :index, :show ] do
+      resources :environments, only: [] do
+        resources :feature_flags, only: [ :index, :show, :update ]
+      end
+    end
+  end
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

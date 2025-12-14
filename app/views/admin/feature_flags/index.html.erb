@@ -1,0 +1,33 @@
+<h2 class="text-xl font-semibold mb-4">
+  Feature Flags — <%= @environment.name %>
+</h2>
+<div class="bg-zinc-900 rounded-xl border border-zinc-800 overflow-hidden">
+  <table class="w-full">
+    <thead class="bg-zinc-900/80 text-zinc-400 text-sm">
+      <tr>
+        <th class="px-6 py-4 text-left font-medium">Flag</th>
+        <th>Status</th>
+        <th>Rollout</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @flags.each do |env_flag| %>
+        <tr class="border-t border-zinc-800
+                   hover:bg-zinc-800/50 transition">
+          <td class="px-6 py-4 font-medium">
+            <%= link_to env_flag.feature_flag.key,
+                admin_project_environment_feature_flag_path(
+                  @project, @environment, env_flag
+                ),
+                class: "text-indigo-400 hover:text-indigo-300 transition" %>
+          </td>
+          <td><%= env_flag.enabled ? "On" : "Off" %></td>
+          <td><%= env_flag.rollout %>%</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+

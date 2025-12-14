@@ -24,7 +24,10 @@
   </head>
 
   <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+    <main class="container mx-auto mt-28 px-5">
+      <div class="max-w-6xl mx-auto px-4 mt-4">
+        <%= render "shared/flash" %>
+      </div>
       <%= yield %>
     </main>
   </body>

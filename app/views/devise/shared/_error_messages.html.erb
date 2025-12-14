@@ -1,0 +1,10 @@
+<!-- app/views/devise/shared/_error_messages.html.erb -->
+<% if resource.errors.any? %>
+  <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded">
+    <ul class="text-sm list-disc list-inside">
+      <% resource.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
