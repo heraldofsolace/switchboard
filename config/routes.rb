@@ -17,7 +17,7 @@ Rails.application.routes.draw do
   # config/routes.rb
   namespace :admin do
     resources :projects, only: [ :index, :show ] do
-      resources :environments, only: [ :new, :create ] do
+      resources :environments, only: [ :new, :create, :destroy ] do
         resources :feature_flags, only: [ :index, :show ] do
           post :simulate, on: :member
         end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_14_130600) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_15_161602) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,12 +49,14 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_14_130600) do
   end
 
   create_table "environments", force: :cascade do |t|
+    t.datetime "archived_at"
     t.datetime "created_at", null: false
     t.string "key", null: false
     t.string "name", null: false
     t.bigint "project_id", null: false
     t.boolean "protected", default: false, null: false
     t.datetime "updated_at", null: false
+    t.index ["archived_at"], name: "index_environments_on_archived_at"
     t.index ["project_id", "key"], name: "index_environments_on_project_id_and_key", unique: true
     t.index ["project_id"], name: "index_environments_on_project_id"
   end

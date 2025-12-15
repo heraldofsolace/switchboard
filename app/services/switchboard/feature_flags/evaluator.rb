@@ -23,6 +23,7 @@ module Switchboard
 
       def call
         return disabled(:flag_not_found) unless env_flag
+        return disabled(:environment_archived) if env_flag.environment.archived?
         return disabled(:flag_archived) if feature_flag.archived?
 
         rule_result = evaluate_rules

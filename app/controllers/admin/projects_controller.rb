@@ -6,7 +6,7 @@ module Admin
 
     def show
       @project = @current_account.projects.find(params[:id])
-      @environments = @project.environments
+      @environments = @project.environments.active
     end
   end
 end
