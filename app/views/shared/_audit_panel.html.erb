@@ -1,19 +1,19 @@
 <div
      data-audit-target="panel"
      class="fixed inset-y-0 right-0 z-50 w-full max-w-md
-            bg-zinc-900 border-l border-zinc-800
+            bg-zinc-900/95 backdrop-blur-sm border-l border-zinc-800/50
             transform translate-x-full
-            transition-transform duration-300 ease-out">
+            transition-transform duration-300 ease-out shadow-2xl">
 
   <!-- Header -->
-  <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
-    <h2 class="font-medium text-zinc-100">
+  <div class="px-6 py-4 border-b border-zinc-800/50 flex items-center justify-between bg-zinc-900/50">
+    <h2 class="font-semibold text-zinc-100">
       Activity
     </h2>
 
     <button type="button"
             data-action="audit#close"
-            class="text-zinc-400 hover:text-zinc-200 transition">
+            class="text-zinc-400 hover:text-zinc-200 transition-colors p-1 rounded-lg hover:bg-zinc-800/50">
       ✕
     </button>
   </div>
@@ -39,25 +39,25 @@
         </div>
 
         <% if event.before_state && event.after_state %>
-          <div class="mt-2 text-xs font-mono bg-zinc-950
-                      border border-zinc-800 rounded p-2">
+          <div class="mt-2 text-xs font-mono bg-zinc-950/50
+                      border border-zinc-800/50 rounded-lg p-2.5">
             <div>
               <span class="text-red-400">–</span>
               <%= event.before_state %>
             </div>
             <div>
-              <span class="text-green-400">+</span>
+              <span class="text-emerald-400">+</span>
               <%= event.after_state %>
             </div>
           </div>
         <% end %>
       </div>
 
-      <hr class="border-zinc-800">
+      <hr class="border-zinc-800/50">
     <% end %>
 
     <% if @env_flag.flag_audit_events.empty? %>
-      <p class="text-sm text-zinc-500">
+      <p class="text-sm text-zinc-500 text-center py-8">
         No activity yet
       </p>
     <% end %>

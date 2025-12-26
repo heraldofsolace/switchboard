@@ -1,0 +1,33 @@
+<div class="max-w-xl mx-auto space-y-6">
+
+    <h1 class="text-2xl font-semibold tracking-tight text-zinc-100">
+        New API Key
+    </h1>
+
+    <div class="rounded-xl border border-zinc-800/50 bg-zinc-900/50 backdrop-blur-sm p-6 space-y-4 shadow-xl">
+        <p class="text-sm text-zinc-400">
+            Create a new API key for the <strong class="text-zinc-200"><%= @environment.name %></strong> environment.
+        </p>
+        <p class="text-sm text-zinc-500">
+            The API key will be shown only once after creation. Make sure to copy and store it securely.
+        </p>
+    </div>
+
+    <%= form_with model: [:admin, @project, @environment, @api_key], class: "space-y-6" do |f| %>
+
+    <div class="flex justify-end gap-3">
+        <%= link_to "Cancel",
+          admin_project_environment_feature_flags_path(@project, @environment),
+          class: "text-sm text-zinc-400 hover:text-zinc-200 transition-colors px-4 py-2 rounded-lg
+                  hover:bg-zinc-800/50" %>
+
+        <%= f.submit "Create API Key",
+          class: "rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white
+                  hover:bg-rose-500 hover:shadow-lg hover:shadow-rose-500/20
+                  focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 focus:ring-offset-zinc-950
+                  transition-all" %>
+    </div>
+
+    <% end %>
+</div>
+

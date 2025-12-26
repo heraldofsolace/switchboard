@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :user do
-    account { nil }
+    association :account
     email { Faker::Internet.email }
     password { "password" }
   end

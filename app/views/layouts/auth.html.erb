@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html>
-  <head>
+
+<head>
     <title>Switchboard</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
-  </head>
+</head>
 
-  <body class="min-h-screen bg-gray-50 flex items-center justify-center">
-    <main class="w-full max-w-md p-6 bg-white rounded-lg shadow">
+<body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased flex items-center justify-center">
+    <main class="w-full max-w-md p-6 rounded-lg shadow">
         <%= render "shared/flash" %>
-      <%= yield %>
+        <%= yield %>
     </main>
-  </body>
+</body>
+
 </html>

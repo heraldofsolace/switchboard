@@ -18,8 +18,11 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :projects, only: [ :index, :show, :new, :create ] do
       resources :environments, only: [ :new, :create, :destroy ] do
-        resources :feature_flags, only: [ :index, :show ] do
+        resources :feature_flags, only: [ :index, :show, :new, :create, :update ] do
           post :simulate, on: :member
+        end
+        resources :environment_api_keys, only: [ :index, :new, :create, :show ] do
+          patch :revoke, on: :member
         end
       end
     end

@@ -1,21 +1,23 @@
 <div class="flex items-center justify-between mb-8">
-    <h1 class="text-2xl font-semibold tracking-tight">
+    <h1 class="text-2xl font-semibold tracking-tight text-zinc-100">
         <%= @project.name %>
     </h1>
 </div>
 
-<div class="flex items-center justify-between mb-4">
-    <h2 class="font-medium">Environments</h2>
+<div class="flex items-center justify-between mb-6">
+    <h2 class="text-lg font-semibold text-zinc-200">Environments</h2>
 
     <%= link_to "New environment",
       new_admin_project_environment_path(@project),
-      class: "text-sm text-indigo-400 hover:text-indigo-300" %>
+      class: "rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium
+              text-white transition-all hover:bg-rose-500 hover:shadow-lg hover:shadow-rose-500/20
+              focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 focus:ring-offset-zinc-950" %>
 </div>
 
-<div class="flex gap-2 mb-10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
     <% @environments.each do |env| %>
-    <div class="flex items-center justify-between rounded border border-zinc-800 bg-zinc-950
-              hover:bg-zinc-900 transition">
+    <div class="flex items-center justify-between rounded-xl border border-zinc-800/50 bg-zinc-900/50 backdrop-blur-sm
+              hover:bg-zinc-800/50 hover:border-zinc-700/50 hover:shadow-lg transition-all group">
 
         <!-- Clickable environment link -->
         <%= link_to admin_project_environment_feature_flags_path(@project, env),
@@ -32,8 +34,8 @@
             </div>
 
             <% if env.protected? %>
-            <span class="ml-2 rounded-full bg-red-500/10 px-2 py-0.5
-                       text-xs text-red-400 border border-red-500/20">
+            <span class="ml-2 inline-flex items-center rounded-full bg-red-500/10 px-2.5 py-1
+                       text-xs font-medium text-red-400 border border-red-500/20">
                 Protected
             </span>
             <% end %>
@@ -47,9 +49,9 @@
             <%= button_to admin_project_environment_path(@project, env),
             method: :delete,
             data: { turbo_confirm: "Delete this environment? This cannot be undone." },
-            class: "group inline-flex items-center justify-center rounded p-2
+            class: "group inline-flex items-center justify-center rounded-lg p-2
                     text-zinc-400 hover:text-red-400
-                    hover:bg-red-500/10 transition" do %>
+                    hover:bg-red-500/10 transition-all" do %>
 
             <!-- Trash icon -->
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5">

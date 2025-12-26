@@ -1,8 +1,8 @@
 <div class="mb-6 space-y-3">
   <% flash.each do |type, message| %>
     <div class="rounded-lg px-4 py-3 text-sm
-                bg-zinc-900 border border-zinc-800
-                animate-fade-in">
+                bg-zinc-900/50 border border-zinc-800/50 backdrop-blur-sm
+                animate-fade-in shadow-lg">
       <%= message %>
     </div>
   <% end %>

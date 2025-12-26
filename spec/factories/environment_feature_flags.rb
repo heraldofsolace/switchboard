@@ -1,9 +1,9 @@
 FactoryBot.define do
   factory :environment_feature_flag do
-    environment { nil }
-    feature_flag { nil }
+    association :environment
+    association :feature_flag
+    association :updated_by, factory: :user
     enabled { false }
-    rollout { 1 }
-    updated_by_id { "" }
+    rollout { 0 }
   end
 end

@@ -1,4 +1,137 @@
-<div>
-  <h1 class="font-bold text-4xl">Home#index</h1>
-  <p>Find me in app/views/home/index.html.erb</p>
-</div>
+<main class="bg-neutral-950 text-neutral-100">
+    <!-- Hero -->
+    <section class="max-w-5xl mx-auto px-6 py-24">
+        <h1 class="text-4xl font-semibold tracking-tight mb-6">
+            Control feature releases without redeploying.
+        </h1>
+
+        <p class="text-lg text-neutral-400 max-w-3xl mb-10">
+            Switchboard is a lightweight, self-hosted feature flag service for
+            environment-aware, auditable runtime control—built for modern Rails and API-driven systems.
+        </p>
+
+        <div class="flex gap-4 mb-16">
+            <% if user_signed_in? %>
+            <%= link_to "View projects",
+              admin_projects_path,
+              class: "px-6 py-3 bg-neutral-100 text-neutral-950 rounded-md text-sm font-medium" %>
+            <% else %>
+            <%= link_to "Get started",
+              new_user_registration_path,
+              class: "px-6 py-3 bg-neutral-100 text-neutral-950 rounded-md text-sm font-medium" %>
+            <% end %>
+
+            <%= link_to "Read the docs",
+            "#",
+            class: "px-6 py-3 border border-neutral-700 rounded-md text-sm text-neutral-300 hover:border-neutral-500" %>
+        </div>
+
+        <!-- API teaser -->
+        <pre class="bg-neutral-900 border border-neutral-800 rounded-lg p-5 text-sm text-neutral-200 overflow-x-auto">
+POST /api/v1/flags/evaluate
+{
+  "flag": "new_checkout",
+  "context": { "user_id": 42 }
+}
+
+→ { "value": true, "reason": "rollout" }
+    </pre>
+    </section>
+
+    <!-- Value props -->
+    <section class="border-t border-b border-neutral-800 bg-neutral-900">
+        <div class="max-w-5xl mx-auto px-6 py-20 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div>
+                <h3 class="font-semibold mb-2">Environment-aware</h3>
+                <p class="text-sm text-neutral-400">
+                    Define flags once, control behavior independently across production,
+                    staging, and development.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-semibold mb-2">Deterministic rollouts</h3>
+                <p class="text-sm text-neutral-400">
+                    Percentage rollouts are stable and user-consistent—no randomness,
+                    no surprises.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-semibold mb-2">Auditable by default</h3>
+                <p class="text-sm text-neutral-400">
+                    Every change is recorded. Know who changed a flag, when, and why.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="max-w-5xl mx-auto px-6 py-20">
+        <h2 class="text-2xl font-semibold mb-10">
+            How Switchboard works
+        </h2>
+
+        <ol class="space-y-6 text-neutral-300">
+            <li><strong>1.</strong> Create a project and environments.</li>
+            <li><strong>2.</strong> Define feature flags once per project.</li>
+            <li><strong>3.</strong> Control rollout and state per environment.</li>
+            <li><strong>4.</strong> Evaluate flags at runtime via API or SDK.</li>
+        </ol>
+    </section>
+
+    <!-- Example -->
+    <section class="border-t border-b border-neutral-800 bg-neutral-900">
+        <div class="max-w-5xl mx-auto px-6 py-20">
+            <h2 class="text-2xl font-semibold mb-8">
+                Example flag evaluation
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <pre class="bg-neutral-950 border border-neutral-800 rounded-lg p-4 text-sm">
+POST /api/v1/feature_flags/evaluate
+Authorization: Bearer sk_live_abc123
+Content-Type: application/json
+
+{
+  "flag": "new_checkout",
+  "context": {
+    "user_id": "user_42",
+    "email": "user@acme.com"
+  }
+}
+        </pre>
+
+                <pre class="bg-neutral-950 border border-neutral-800 rounded-lg p-4 text-sm">
+{
+  "flag": "new_checkout",
+  "value": true,
+  "reason": "rule_match",
+  "rule": {
+    "type": "email",
+    "operator": "contains",
+    "value": "@acme.com"
+  }
+}
+        </pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-5xl mx-auto px-6 py-24 text-center">
+        <h2 class="text-2xl font-semibold mb-4">
+            Start with a project. Add environments. Define flags.
+        </h2>
+
+        <p class="text-neutral-400 mb-8">
+            Switchboard stays out of your way while giving you control when it matters.
+        </p>
+
+        <% unless user_signed_in? %>
+        <%= link_to "Create your first project",
+            new_user_registration_path,
+            class: "px-6 py-3 bg-neutral-100 text-neutral-950 rounded-md text-sm font-medium" %>
+        <% end %>
+    </section>
+</main>

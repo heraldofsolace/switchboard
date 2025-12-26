@@ -16,6 +16,39 @@ module Admin
         .find(params[:id])
     end
 
+    def new
+      @feature_flag = @project.feature_flags.new
+    end
+
+    def create
+      FeatureFlag.transaction do
+        flag = @project.feature_flags.create!(feature_flag_params)
+
+        @project.environments.find_each do |env|
+          EnvironmentFeatureFlag.create!(
+            environment: env,
+            feature_flag: flag,
+            enabled: false,
+            rollout: 0,
+            updated_by: current_user
+          )
+        end
+      end
+
+      redirect_to admin_project_environment_feature_flags_path(
+        @project,
+        @environment
+      ),
+      notice: "Feature flag created",
+      status: :see_other
+
+    rescue ActiveRecord::RecordInvalid => e
+      @feature_flag = @project.feature_flags.new(feature_flag_params)
+      flash.now[:alert] = e.record.errors.full_messages.to_sentence
+      render :new, status: :unprocessable_entity
+    end
+
+
     def update
       @env_flag = @environment.environment_feature_flags.find(params[:id])
 
@@ -72,6 +105,9 @@ module Admin
 
     def set_environment
       @environment = @project.environments.find(params[:environment_id])
+    end
+    def feature_flag_params
+      params.require(:feature_flag).permit(:description, :key)
     end
   end
 end

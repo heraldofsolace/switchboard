@@ -1,33 +1,67 @@
-<h2 class="text-xl font-semibold mb-4">
-  Feature Flags — <%= @environment.name %>
-</h2>
-<div class="bg-zinc-900 rounded-xl border border-zinc-800 overflow-hidden">
-  <table class="w-full">
-    <thead class="bg-zinc-900/80 text-zinc-400 text-sm">
-      <tr>
-        <th class="px-6 py-4 text-left font-medium">Flag</th>
-        <th>Status</th>
-        <th>Rollout</th>
-      </tr>
-    </thead>
+<div class="flex items-center justify-between mb-8">
+    <div>
+        <h1 class="text-2xl font-semibold tracking-tight text-zinc-100 mb-1">
+            Feature Flags
+        </h1>
+        <p class="text-sm text-zinc-400">
+            <%= @environment.name %> environment
+        </p>
+    </div>
+    <div class="flex gap-3">
+        <%= link_to "API Keys",
+          admin_project_environment_environment_api_keys_path(
+            @project,
+            @environment
+          ),
+          class: "rounded-lg border border-zinc-700/50 px-4 py-2 text-sm font-medium
+                  text-zinc-300 transition-all hover:border-zinc-600 hover:text-zinc-100
+                  hover:bg-zinc-800/50 focus:outline-none focus:ring-2 focus:ring-zinc-700 focus:ring-offset-2 focus:ring-offset-zinc-950" %>
+        <%= link_to "New flag",
+          new_admin_project_environment_feature_flag_path(
+            @project,
+            @environment
+          ),
+          class: "rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium
+                  text-white transition-all hover:bg-rose-500 hover:shadow-lg hover:shadow-rose-500/20
+                  focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 focus:ring-offset-zinc-950" %>
+    </div>
+</div>
+<div class="bg-zinc-900/50 backdrop-blur-sm rounded-xl border border-zinc-800/50 overflow-hidden shadow-xl">
+    <table class="w-full">
+        <thead class="bg-zinc-900/50 border-b border-zinc-800/50">
+            <tr>
+                <th class="px-6 py-3.5 text-left text-xs font-semibold text-zinc-400 uppercase tracking-wider">Flag</th>
+                <th class="px-6 py-3.5 text-left text-xs font-semibold text-zinc-400 uppercase tracking-wider">Status</th>
+                <th class="px-6 py-3.5 text-left text-xs font-semibold text-zinc-400 uppercase tracking-wider">Rollout</th>
+            </tr>
+        </thead>
 
-    <tbody>
-      <% @flags.each do |env_flag| %>
-        <tr class="border-t border-zinc-800
-                   hover:bg-zinc-800/50 transition">
-          <td class="px-6 py-4 font-medium">
-            <%= link_to env_flag.feature_flag.key,
+        <tbody class="divide-y divide-zinc-800/50">
+            <% @flags.each do |env_flag| %>
+            <tr class="hover:bg-zinc-800/30 transition-colors">
+                <td class="px-6 py-4">
+                    <%= link_to env_flag.feature_flag.key,
                 admin_project_environment_feature_flag_path(
                   @project, @environment, env_flag
                 ),
-                class: "text-indigo-400 hover:text-indigo-300 transition" %>
-          </td>
-          <td><%= env_flag.enabled ? "On" : "Off" %></td>
-          <td><%= env_flag.rollout %>%</td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
+                class: "font-medium text-rose-400 hover:text-rose-300 transition-colors" %>
+                </td>
+                <td class="px-6 py-4">
+                    <% if env_flag.enabled %>
+                        <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2.5 py-1
+                                   text-xs font-medium text-emerald-400 border border-emerald-500/20">
+                            On
+                        </span>
+                    <% else %>
+                        <span class="inline-flex items-center rounded-full bg-zinc-500/10 px-2.5 py-1
+                                   text-xs font-medium text-zinc-400 border border-zinc-500/20">
+                            Off
+                        </span>
+                    <% end %>
+                </td>
+                <td class="px-6 py-4 text-sm text-zinc-400 font-medium"><%= env_flag.rollout %>%</td>
+            </tr>
+            <% end %>
+        </tbody>
+    </table>
 </div>
-
-

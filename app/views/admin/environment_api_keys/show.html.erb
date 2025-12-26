@@ -1,0 +1,84 @@
+<div class="max-w-xl mx-auto space-y-6">
+
+    <h1 class="text-2xl font-semibold tracking-tight text-zinc-100">
+        API Key Created
+    </h1>
+
+    <div class="rounded-xl border border-zinc-800/50 bg-zinc-900/50 backdrop-blur-sm p-6 space-y-4 shadow-xl">
+        <% if @show_token %>
+        <div>
+            <label class="block text-sm text-zinc-400 mb-2">
+                API Key Token
+            </label>
+            <div class="relative">
+                <input type="text"
+                       value="<%= @api_key.token %>"
+                       readonly
+                       id="api-key-token"
+                       class="w-full rounded-lg border border-zinc-800/50 bg-zinc-950/50 px-3 py-2.5 font-mono text-sm
+                              pr-10 cursor-text focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500/50
+                              transition-all"
+                       onclick="this.select(); document.execCommand('copy');">
+                <button type="button"
+                        onclick="copyToken()"
+                        class="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-rose-400 
+                               transition-colors p-1 rounded hover:bg-zinc-800/50">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184m1.5-2.098A48.25 48.25 0 0111.25 2.25h3zm-16.5.252a49.44 49.44 0 011.927-.184C6.54 2.183 7.5 3.05 7.5 4.193v9.75a2.25 2.25 0 01-2.25 2.25h-3A2.25 2.25 0 01.75 13.943V4.193c0-1.143.96-2.01 2.073-2.057a49.44 49.44 0 011.927-.184z" />
+                    </svg>
+                </button>
+            </div>
+            <p class="mt-2 text-xs text-amber-500">
+                ⚠️ This token will only be shown once. Copy it now and store it securely.
+            </p>
+        </div>
+        <% else %>
+        <div class="rounded border border-amber-500/20 bg-amber-500/10 p-4">
+            <p class="text-sm text-amber-400">
+                ⚠️ This API key token was already displayed and cannot be shown again for security reasons.
+            </p>
+            <p class="mt-2 text-xs text-amber-500">
+                If you need to use this API key, please refer to where you stored it when it was first created.
+            </p>
+        </div>
+        <% end %>
+
+        <div class="pt-4 border-t border-zinc-800">
+            <p class="text-sm text-zinc-400 mb-2">Environment:</p>
+            <p class="text-sm text-zinc-200"><%= @environment.name %></p>
+        </div>
+
+        <div class="pt-4 border-t border-zinc-800">
+            <p class="text-sm text-zinc-400 mb-2">Created:</p>
+            <p class="text-sm text-zinc-200"><%= @api_key.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+        </div>
+    </div>
+
+    <div class="flex justify-end">
+        <%= link_to "Done",
+          admin_project_environment_feature_flags_path(@project, @environment),
+          class: "rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white
+                  hover:bg-rose-500 hover:shadow-lg hover:shadow-rose-500/20
+                  focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 focus:ring-offset-zinc-950
+                  transition-all" %>
+    </div>
+</div>
+
+<% if @show_token %>
+<script>
+function copyToken() {
+    const tokenInput = document.getElementById('api-key-token');
+    tokenInput.select();
+    document.execCommand('copy');
+    
+    // Show feedback
+    const button = event.target.closest('button');
+    const originalHTML = button.innerHTML;
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-green-400"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>';
+    setTimeout(() => {
+        button.innerHTML = originalHTML;
+    }, 2000);
+}
+</script>
+<% end %>
+

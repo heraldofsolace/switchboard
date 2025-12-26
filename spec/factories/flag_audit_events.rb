@@ -1,9 +1,9 @@
 FactoryBot.define do
   factory :flag_audit_event do
-    environment_feature_flag { nil }
-    actor_id { "" }
-    action { "MyString" }
-    before_state { "" }
-    after_state { "" }
+    association :environment_feature_flag
+    association :actor, factory: :user
+    action { :updated }
+    before_state { {} }
+    after_state { {} }
   end
 end

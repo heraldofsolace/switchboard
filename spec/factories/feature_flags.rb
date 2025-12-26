@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :feature_flag do
-    project { nil }
-    key { "MyString" }
+    association :project
+    sequence(:key) { |n| "flag_key_#{n}" }
     description { "MyText" }
     archived_at { nil }
   end

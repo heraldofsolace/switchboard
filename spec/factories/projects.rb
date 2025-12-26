@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :project do
-    account { nil }
-    name { "MyString" }
-    key { "MyString" }
+    association :account
+    name { "Project Name" }
+    sequence(:key) { |n| "project_key_#{n}" }
   end
 end

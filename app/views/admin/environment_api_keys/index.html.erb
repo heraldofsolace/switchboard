@@ -1,0 +1,94 @@
+<div class="flex items-center justify-between mb-8">
+    <div>
+        <h1 class="text-2xl font-semibold tracking-tight text-zinc-100 mb-1">
+            API Keys
+        </h1>
+        <p class="text-sm text-zinc-400">
+            <%= @environment.name %> environment
+        </p>
+    </div>
+    <%= link_to "New API Key",
+      new_admin_project_environment_environment_api_key_path(
+        @project,
+        @environment
+      ),
+      class: "rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium
+              text-white transition-all hover:bg-rose-500 hover:shadow-lg hover:shadow-rose-500/20
+              focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 focus:ring-offset-zinc-950" %>
+</div>
+
+<div class="bg-zinc-900/50 backdrop-blur-sm rounded-xl border border-zinc-800/50 overflow-hidden shadow-xl">
+    <table class="w-full">
+        <thead class="bg-zinc-900/50 border-b border-zinc-800/50">
+            <tr>
+                <th class="px-6 py-3.5 text-left text-xs font-semibold text-zinc-400 uppercase tracking-wider">Token</th>
+                <th class="px-6 py-3.5 text-left text-xs font-semibold text-zinc-400 uppercase tracking-wider">Status</th>
+                <th class="px-6 py-3.5 text-left text-xs font-semibold text-zinc-400 uppercase tracking-wider">Created</th>
+                <th class="px-6 py-3.5 text-left text-xs font-semibold text-zinc-400 uppercase tracking-wider">Last Used</th>
+                <th class="px-6 py-3.5 text-right text-xs font-semibold text-zinc-400 uppercase tracking-wider">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody class="divide-y divide-zinc-800/50">
+            <% if @api_keys.any? %>
+                <% @api_keys.each do |api_key| %>
+                <tr class="hover:bg-zinc-800/30 transition-colors">
+                    <td class="px-6 py-4">
+                        <code class="text-sm font-mono text-zinc-300 bg-zinc-950/50 px-2 py-1 rounded border border-zinc-800/50">
+                            <%= api_key.token[0..5] %>...
+                        </code>
+                    </td>
+                    <td class="px-6 py-4">
+                        <% if api_key.revoked? %>
+                            <span class="inline-flex items-center rounded-full bg-red-500/10 px-2.5 py-1
+                                       text-xs font-medium text-red-400 border border-red-500/20">
+                                Revoked
+                            </span>
+                        <% else %>
+                            <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2.5 py-1
+                                       text-xs font-medium text-emerald-400 border border-emerald-500/20">
+                                Active
+                            </span>
+                        <% end %>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-zinc-400">
+                        <%= api_key.created_at.strftime("%b %d, %Y") %>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-zinc-400">
+                        <% if api_key.last_used_at %>
+                            <%= time_ago_in_words(api_key.last_used_at) %> ago
+                        <% else %>
+                            <span class="text-zinc-500 italic">Never</span>
+                        <% end %>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <% unless api_key.revoked? %>
+                            <%= button_to "Revoke",
+                              revoke_admin_project_environment_environment_api_key_path(
+                                @project,
+                                @environment,
+                                api_key
+                              ),
+                              method: :patch,
+                              data: { turbo_confirm: "Are you sure you want to revoke this API key? This action cannot be undone." },
+                              class: "text-xs font-medium text-red-400 hover:text-red-300 transition-colors
+                                      hover:bg-red-500/10 px-2 py-1 rounded" %>
+                        <% else %>
+                            <span class="text-xs text-zinc-500 italic">Revoked</span>
+                        <% end %>
+                    </td>
+                </tr>
+                <% end %>
+            <% else %>
+                <tr>
+                    <td colspan="5" class="px-6 py-12 text-center">
+                        <div class="text-sm text-zinc-500">
+                            No API keys found. <%= link_to "Create one", new_admin_project_environment_environment_api_key_path(@project, @environment), class: "text-rose-400 hover:text-rose-300 font-medium transition-colors" %> to get started.
+                        </div>
+                    </td>
+                </tr>
+            <% end %>
+        </tbody>
+    </table>
+</div>
+

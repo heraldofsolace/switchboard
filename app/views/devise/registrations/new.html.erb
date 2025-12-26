@@ -1,30 +1,48 @@
 <h1 class="text-2xl font-semibold mb-6 text-center">
-  Create your Switchboard account
+    Create your Switchboard account
 </h1>
 
 <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
 
-  <%= render "devise/shared/field",
+<%= render "devise/shared/field",
       f: f,
       field: :email,
       type: :email_field,
       options: {} %>
 
-  <%= render "devise/shared/field",
+<%= render "devise/shared/field",
       f: f,
       field: :password,
       type: :password_field,
       options: {} %>
 
-  <%= render "devise/shared/field",
+<%= render "devise/shared/field",
       f: f,
       field: :password_confirmation,
       type: :password_field,
       options: {} %>
 
-  <div class="mt-6">
+<div>
+    <%= f.label :account_name, "Account name",
+      class: "mb-1 block text-sm text-zinc-400" %>
+
+    <%= text_field_tag :account_name, nil,
+      placeholder: "Your company or project name",
+      class: "w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2" %>
+</div>
+
+<div>
+    <%= f.label :account_slug, "Account slug",
+      class: "my-1 block text-sm text-zinc-400" %>
+
+    <%= text_field_tag :account_slug, nil,
+      placeholder: "my-company",
+      class: "w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2" %>
+</div>
+
+<div class="mt-6">
     <%= f.submit "Create account",
         class: "w-full py-2 px-4 bg-blue-600 text-white rounded hover:bg-blue-700" %>
-  </div>
+</div>
 <% end %>
 <%= render "devise/shared/links" %>

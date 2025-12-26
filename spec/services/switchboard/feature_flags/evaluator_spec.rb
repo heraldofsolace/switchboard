@@ -28,6 +28,6 @@ RSpec.describe Switchboard::FeatureFlags::Evaluator do
     puts result.inspect
 
     expect(result.value).to eq(true)
-    expect(result.reason).to eq(:rollout)
+    expect(result.reason).to eq(:rollout_included)
   end
 end

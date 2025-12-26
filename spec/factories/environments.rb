@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :environment do
-    project { nil }
+    association :project
     name { "MyString" }
-    key { "MyString" }
+    sequence(:key) { |n| "env_key_#{n}" }
     protected { false }
   end
 end

@@ -35,7 +35,7 @@ RSpec.describe "Flag evaluation API", type: :request do
 
     body = JSON.parse(response.body)
     expect(body["value"]).to eq(true)
-    expect(body["reason"]).to eq("rollout")
+    expect(body["reason"]).to eq("rollout_included")
   end
 
   it "rejects invalid API keys" do

@@ -4,7 +4,7 @@ export default class extends Controller {
   static targets = ["overlay"]
 
   connect() {
-    this.overlayTarget.classList.add("hidden")
+    if(this.hasOverlayTarget) this.overlayTarget.classList.add("hidden")
 
     this.form = this.element.querySelector("form")
     this.baselineValues = this.captureValues(this.form)
@@ -12,7 +12,7 @@ export default class extends Controller {
 
   open(event) {
     event.preventDefault()
-    this.overlayTarget.classList.remove("hidden")
+    if (this.hasOverlayTarget) this.overlayTarget.classList.remove("hidden")
   }
 
   cancel() {
@@ -30,7 +30,7 @@ export default class extends Controller {
   // --------------------
 
   close() {
-    this.overlayTarget.classList.add("hidden")
+    if (this.hasOverlayTarget)  this.overlayTarget.classList.add("hidden")
   }
 
   captureValues(form) {

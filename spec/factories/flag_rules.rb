@@ -1,9 +1,9 @@
 FactoryBot.define do
   factory :flag_rule do
-    environment_feature_flag { nil }
-    rule_type { "MyString" }
-    operator { "MyString" }
-    value { "MyString" }
-    priority { 1 }
+    association :environment_feature_flag
+    rule_type { :user_id }
+    operator { :equals }
+    value { "123" }
+    priority { 0 }
   end
 end

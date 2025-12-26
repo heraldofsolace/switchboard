@@ -1,39 +1,49 @@
 <div class="max-w-xl mx-auto space-y-6">
 
-    <h1 class="text-2xl font-semibold tracking-tight">
+    <h1 class="text-2xl font-semibold tracking-tight text-zinc-100">
         New environment
     </h1>
 
     <%= form_with model: [:admin, @project, @environment], class: "space-y-6" do |f| %>
 
     <div>
-        <%= f.label :name, class: "block text-sm text-zinc-400 mb-1" %>
+        <%= f.label :name, class: "block text-sm font-medium text-zinc-300 mb-1.5" %>
         <%= f.text_field :name,
-          class: "w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2" %>
+          class: "w-full rounded-lg border border-zinc-800/50 bg-zinc-950/50 px-3 py-2.5 text-zinc-100
+                  focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500/50
+                  transition-all placeholder:text-zinc-500" %>
     </div>
 
     <div>
-        <%= f.label :key, class: "block text-sm text-zinc-400 mb-1" %>
+        <%= f.label :key, class: "block text-sm font-medium text-zinc-300 mb-1.5" %>
         <%= f.text_field :key,
           placeholder: "e.g. production",
-          class: "w-full rounded border border-zinc-800 bg-zinc-950 px-3 py-2" %>
-        <p class="mt-1 text-xs text-zinc-500">
+          class: "w-full rounded-lg border border-zinc-800/50 bg-zinc-950/50 px-3 py-2.5 text-zinc-100 font-mono
+                  focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500/50
+                  transition-all placeholder:text-zinc-500" %>
+        <p class="mt-1.5 text-xs text-zinc-500">
             Used by SDKs and APIs. Cannot be changed later.
         </p>
     </div>
 
-    <div class="flex items-center gap-3">
-        <%= f.check_box :protected, class: "rounded border-zinc-700 bg-zinc-950" %>
-        <%= f.label :protected, class: "text-sm text-zinc-300" %>
+    <div class="flex items-center gap-3 p-3 rounded-lg bg-zinc-900/50 border border-zinc-800/50">
+        <%= f.check_box :protected, class: "rounded border-zinc-700 bg-zinc-950/50 w-4 h-4
+                                            text-rose-600 focus:ring-rose-500 focus:ring-2
+                                            transition-all" %>
+        <%= f.label :protected, class: "text-sm text-zinc-300 cursor-pointer" %>
     </div>
 
-    <div class="flex justify-end gap-3">
+    <div class="flex justify-end gap-3 pt-2">
         <%= link_to "Cancel",
           admin_project_path(@project),
-          class: "text-sm text-zinc-400 hover:text-zinc-200" %>
+          class: "text-sm text-zinc-400 hover:text-zinc-200 transition-colors px-4 py-2 rounded-lg
+                  hover:bg-zinc-800/50" %>
 
         <%= f.submit "Create environment",
-          class: "rounded bg-indigo-600 px-4 py-2 text-sm hover:bg-indigo-500 transition" %>
+          class: "rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white
+                  hover:bg-rose-500 hover:shadow-lg hover:shadow-rose-500/20
+                  focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 focus:ring-offset-zinc-950
+                  transition-all" %>
     </div>
 
     <% end %>

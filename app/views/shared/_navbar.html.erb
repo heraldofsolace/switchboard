@@ -1,0 +1,31 @@
+<nav class="border-b border-zinc-800/50 bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="font-semibold text-lg text-zinc-100 tracking-tight">
+                Switchboard
+            </span>
+        </div>
+
+        <div class="flex items-center gap-6 text-sm">
+            <%= link_to "Docs", "#",
+            class: "text-zinc-400 hover:text-zinc-100 transition-colors" %>
+            <%= link_to "GitHub", "#",
+            class: "text-zinc-400 hover:text-zinc-100 transition-colors" %>
+
+            <% if user_signed_in? %>
+            <%= link_to "Projects",
+              admin_projects_path,
+              class: "text-zinc-100 font-medium hover:text-rose-400 transition-colors" %>
+
+            <%= link_to "Sign out",
+              destroy_user_session_path,
+              data: { turbo_method: :delete },
+              class: "text-zinc-400 hover:text-zinc-100 transition-colors" %>
+            <% else %>
+            <%= link_to "Sign in",
+              new_user_session_path,
+              class: "text-zinc-400 hover:text-zinc-100 transition-colors" %>
+            <% end %>
+        </div>
+    </div>
+</nav>

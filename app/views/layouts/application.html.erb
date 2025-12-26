@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
-  <head>
+
+<head>
     <title><%= content_for(:title) || "Switchboard" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,14 +22,17 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
-  </head>
+</head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5">
-      <div class="max-w-6xl mx-auto px-4 mt-4">
-        <%= render "shared/flash" %>
-      </div>
-      <%= yield %>
+<body class="bg-zinc-950 text-zinc-100 antialiased">
+    <%= render "shared/navbar" %>
+    <main class="container mx-auto mt-20 px-5">
+        <div class="max-w-6xl mx-auto px-4 mt-4">
+            <%= render "shared/flash" %>
+        </div>
+        <%= yield %>
+        <%= render "shared/footer" %>
     </main>
-  </body>
+</body>
+
 </html>

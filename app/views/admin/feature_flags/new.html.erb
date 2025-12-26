@@ -1,0 +1,52 @@
+<div class="mx-auto max-w-xl space-y-6">
+
+    <h1 class="text-2xl font-semibold tracking-tight text-zinc-100">
+        New feature flag
+    </h1>
+
+    <p class="text-sm text-zinc-400">
+        This flag will be created for all environments in this project.
+    </p>
+
+    <%= form_with model: [:admin, @project, @environment, @feature_flag],
+                class: "space-y-6" do |f| %>
+
+    <div>
+        <%= f.label :description, class: "mb-1.5 block text-sm font-medium text-zinc-300" %>
+        <%= f.text_field :description,
+          placeholder: "New checkout",
+          class: "w-full rounded-lg border border-zinc-800/50 bg-zinc-950/50 px-3 py-2.5 text-zinc-100
+                  focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500/50
+                  transition-all placeholder:text-zinc-500" %>
+    </div>
+
+    <div>
+        <%= f.label :key, class: "mb-1.5 block text-sm font-medium text-zinc-300" %>
+        <%= f.text_field :key,
+          placeholder: "new_checkout",
+          class: "w-full rounded-lg border border-zinc-800/50 bg-zinc-950/50 px-3 py-2.5 text-zinc-100 font-mono
+                  focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500/50
+                  transition-all placeholder:text-zinc-500" %>
+        <p class="mt-1.5 text-xs text-zinc-500">
+            Used by SDKs and APIs. Cannot be changed later.
+        </p>
+    </div>
+
+    <div class="flex justify-end gap-3 pt-2">
+        <%= link_to "Cancel",
+          admin_project_environment_feature_flags_path(
+            @project,
+            @environment
+          ),
+          class: "text-sm text-zinc-400 hover:text-zinc-200 transition-colors px-4 py-2 rounded-lg
+                  hover:bg-zinc-800/50" %>
+
+        <%= f.submit "Create flag",
+          class: "rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white
+                  hover:bg-rose-500 hover:shadow-lg hover:shadow-rose-500/20
+                  focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 focus:ring-offset-zinc-950
+                  transition-all" %>
+    </div>
+
+    <% end %>
+</div>
