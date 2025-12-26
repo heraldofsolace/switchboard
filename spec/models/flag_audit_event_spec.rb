@@ -22,7 +22,7 @@ RSpec.describe FlagAuditEvent, type: :model do
 
   describe 'enum :action' do
     it 'has the correct action values' do
-      expect(FlagAuditEvent.actions.keys).to match_array(['created', 'updated', 'rule_added', 'rule_removed'])
+      expect(FlagAuditEvent.actions.keys).to match_array([ 'created', 'updated', 'rule_added', 'rule_removed' ])
     end
 
     it 'can be created with created action' do
@@ -83,7 +83,7 @@ RSpec.describe FlagAuditEvent, type: :model do
 
     it 'creates a valid flag audit event' do
       event = create(:flag_audit_event, environment_feature_flag: env_flag, actor: user)
-      
+
       expect(event).to be_persisted
       expect(event.environment_feature_flag).to eq(env_flag)
       expect(event.actor).to eq(user)
@@ -94,45 +94,45 @@ RSpec.describe FlagAuditEvent, type: :model do
   describe 'before_state and after_state' do
     it 'can store before_state as JSON' do
       before_state = { 'enabled' => false, 'rollout' => 0 }
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      before_state: before_state)
-      
+
       expect(event.before_state).to eq(before_state)
     end
 
     it 'can store after_state as JSON' do
       after_state = { 'enabled' => true, 'rollout' => 50 }
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      after_state: after_state)
-      
+
       expect(event.after_state).to eq(after_state)
     end
 
     it 'can store both before_state and after_state' do
       before_state = { 'enabled' => false, 'rollout' => 0 }
       after_state = { 'enabled' => true, 'rollout' => 50 }
-      
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      before_state: before_state,
                      after_state: after_state)
-      
+
       expect(event.before_state).to eq(before_state)
       expect(event.after_state).to eq(after_state)
     end
 
     it 'can have nil before_state and after_state' do
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      before_state: nil,
                      after_state: nil)
-      
+
       expect(event.before_state).to be_nil
       expect(event.after_state).to be_nil
     end
@@ -145,12 +145,12 @@ RSpec.describe FlagAuditEvent, type: :model do
           { 'rule_type' => 'user_id', 'operator' => 'equals', 'value' => '123' }
         ]
       }
-      
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      after_state: complex_state)
-      
+
       expect(event.after_state).to eq(complex_state)
       expect(event.after_state['rules']).to be_present
     end
@@ -158,11 +158,11 @@ RSpec.describe FlagAuditEvent, type: :model do
     it 'converts symbol keys to string keys when storing' do
       # JSONB stores keys as strings, so symbol keys get converted
       before_state = { enabled: false, rollout: 0 }
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      before_state: before_state)
-      
+
       expect(event.before_state['enabled']).to eq(false)
       expect(event.before_state['rollout']).to eq(0)
     end
@@ -182,11 +182,11 @@ RSpec.describe FlagAuditEvent, type: :model do
 
   describe 'usage scenarios' do
     it 'can track flag creation' do
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      action: :created)
-      
+
       expect(event.action).to eq('created')
       expect(event.actor).to eq(user)
     end
@@ -194,14 +194,14 @@ RSpec.describe FlagAuditEvent, type: :model do
     it 'can track flag updates with state changes' do
       before_state = { 'enabled' => false, 'rollout' => 0 }
       after_state = { 'enabled' => true, 'rollout' => 100 }
-      
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      action: :updated,
                      before_state: before_state,
                      after_state: after_state)
-      
+
       expect(event.action).to eq('updated')
       expect(event.before_state).to eq(before_state)
       expect(event.after_state).to eq(after_state)
@@ -209,26 +209,26 @@ RSpec.describe FlagAuditEvent, type: :model do
 
     it 'can track rule additions' do
       rule_data = { 'rule_type' => 'user_id', 'operator' => 'equals', 'value' => '123' }
-      
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      action: :rule_added,
                      after_state: rule_data)
-      
+
       expect(event.action).to eq('rule_added')
       expect(event.after_state).to eq(rule_data)
     end
 
     it 'can track rule removals' do
       rule_data = { 'rule_type' => 'email', 'operator' => 'contains', 'value' => '@example.com' }
-      
-      event = create(:flag_audit_event, 
-                     environment_feature_flag: env_flag, 
-                     actor: user, 
+
+      event = create(:flag_audit_event,
+                     environment_feature_flag: env_flag,
+                     actor: user,
                      action: :rule_removed,
                      before_state: rule_data)
-      
+
       expect(event.action).to eq('rule_removed')
       expect(event.before_state).to eq(rule_data)
     end

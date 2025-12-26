@@ -122,7 +122,7 @@ RSpec.describe "User Flows", type: :request do
 
       # Step 6: Enable flag in production with 50% rollout
       env_flag = production_env.environment_feature_flags.find_by(feature_flag: flag)
-      
+
       patch admin_project_environment_feature_flag_path(project, production_env, env_flag), params: {
         environment_feature_flag: {
           enabled: true,
@@ -169,7 +169,7 @@ RSpec.describe "User Flows", type: :request do
 
       expect(response).to have_http_status(:ok)
       body = JSON.parse(response.body)
-      expect(body["value"]).to be_in([true, false]) # Could be true or false depending on rollout bucket
+      expect(body["value"]).to be_in([ true, false ]) # Could be true or false depending on rollout bucket
       expect(body["reason"]).to be_present
 
       # Step 10: Add a rule to the flag
@@ -456,4 +456,3 @@ RSpec.describe "User Flows", type: :request do
     end
   end
 end
-

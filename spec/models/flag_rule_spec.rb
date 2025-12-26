@@ -17,7 +17,7 @@ RSpec.describe FlagRule, type: :model do
 
   describe 'enum :rule_type' do
     it 'has the correct rule_type values' do
-      expect(FlagRule.rule_types.keys).to match_array(['user_id', 'email', 'domain'])
+      expect(FlagRule.rule_types.keys).to match_array([ 'user_id', 'email', 'domain' ])
     end
 
     it 'can be created with user_id rule_type' do
@@ -47,7 +47,7 @@ RSpec.describe FlagRule, type: :model do
 
   describe 'enum :operator' do
     it 'has the correct operator values' do
-      expect(FlagRule.operators.keys).to match_array(['equals', 'contains'])
+      expect(FlagRule.operators.keys).to match_array([ 'equals', 'contains' ])
     end
 
     it 'can be created with equals operator' do
@@ -98,7 +98,7 @@ RSpec.describe FlagRule, type: :model do
     end
 
     it 'accepts valid priority values' do
-      [0, 1, 10, 100, -1].each do |priority|
+      [ 0, 1, 10, 100, -1 ].each do |priority|
         rule = build(:flag_rule, environment_feature_flag: env_flag, priority: priority)
         expect(rule).to be_valid, "Expected priority #{priority} to be valid"
       end
@@ -111,41 +111,41 @@ RSpec.describe FlagRule, type: :model do
       rule2 = create(:flag_rule, environment_feature_flag: env_flag, priority: 0)
       rule3 = create(:flag_rule, environment_feature_flag: env_flag, priority: 5)
 
-      expect(env_flag.flag_rules.to_a).to eq([rule2, rule3, rule1])
+      expect(env_flag.flag_rules.to_a).to eq([ rule2, rule3, rule1 ])
     end
   end
 
   describe '#matches?' do
     context 'with equals operator' do
       it 'returns true when candidate equals value' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :user_id, 
-                     operator: :equals, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :user_id,
+                     operator: :equals,
                      value: '123')
-        
+
         context = { user_id: '123' }
         expect(rule.matches?(context)).to be true
       end
 
       it 'returns false when candidate does not equal value' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :user_id, 
-                     operator: :equals, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :user_id,
+                     operator: :equals,
                      value: '123')
-        
+
         context = { user_id: '456' }
         expect(rule.matches?(context)).to be false
       end
 
       it 'converts candidate to string for comparison' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :user_id, 
-                     operator: :equals, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :user_id,
+                     operator: :equals,
                      value: '123')
-        
+
         context = { user_id: 123 }
         expect(rule.matches?(context)).to be true
       end
@@ -153,34 +153,34 @@ RSpec.describe FlagRule, type: :model do
 
     context 'with contains operator' do
       it 'returns true when candidate contains value' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :email, 
-                     operator: :contains, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :email,
+                     operator: :contains,
                      value: '@example.com')
-        
+
         context = { email: 'user@example.com' }
         expect(rule.matches?(context)).to be true
       end
 
       it 'returns false when candidate does not contain value' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :email, 
-                     operator: :contains, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :email,
+                     operator: :contains,
                      value: '@example.com')
-        
+
         context = { email: 'user@other.com' }
         expect(rule.matches?(context)).to be false
       end
 
       it 'converts candidate to string for comparison' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :email, 
-                     operator: :contains, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :email,
+                     operator: :contains,
                      value: '@example')
-        
+
         context = { email: 'user@example.com' }
         expect(rule.matches?(context)).to be true
       end
@@ -188,34 +188,34 @@ RSpec.describe FlagRule, type: :model do
 
     context 'with missing context values' do
       it 'returns false when context key is missing' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :user_id, 
-                     operator: :equals, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :user_id,
+                     operator: :equals,
                      value: '123')
-        
+
         context = {}
         expect(rule.matches?(context)).to be false
       end
 
       it 'returns false when context value is nil' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :user_id, 
-                     operator: :equals, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :user_id,
+                     operator: :equals,
                      value: '123')
-        
+
         context = { user_id: nil }
         expect(rule.matches?(context)).to be false
       end
 
       it 'returns false when context value is blank' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :user_id, 
-                     operator: :equals, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :user_id,
+                     operator: :equals,
                      value: '123')
-        
+
         context = { user_id: '' }
         expect(rule.matches?(context)).to be false
       end
@@ -223,34 +223,34 @@ RSpec.describe FlagRule, type: :model do
 
     context 'with different rule types' do
       it 'matches user_id rule type' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :user_id, 
-                     operator: :equals, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :user_id,
+                     operator: :equals,
                      value: '123')
-        
+
         context = { user_id: '123', email: 'test@example.com' }
         expect(rule.matches?(context)).to be true
       end
 
       it 'matches email rule type' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :email, 
-                     operator: :contains, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :email,
+                     operator: :contains,
                      value: '@example.com')
-        
+
         context = { user_id: '123', email: 'test@example.com' }
         expect(rule.matches?(context)).to be true
       end
 
       it 'matches domain rule type' do
-        rule = create(:flag_rule, 
-                     environment_feature_flag: env_flag, 
-                     rule_type: :domain, 
-                     operator: :equals, 
+        rule = create(:flag_rule,
+                     environment_feature_flag: env_flag,
+                     rule_type: :domain,
+                     operator: :equals,
                      value: 'example.com')
-        
+
         context = { domain: 'example.com' }
         expect(rule.matches?(context)).to be true
       end
@@ -264,7 +264,7 @@ RSpec.describe FlagRule, type: :model do
 
     it 'creates a valid flag rule' do
       rule = create(:flag_rule, environment_feature_flag: env_flag)
-      
+
       expect(rule).to be_persisted
       expect(rule.environment_feature_flag).to eq(env_flag)
       expect(rule.rule_type).to eq('user_id')

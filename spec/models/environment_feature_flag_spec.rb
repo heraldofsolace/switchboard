@@ -81,7 +81,7 @@ RSpec.describe EnvironmentFeatureFlag, type: :model do
     end
 
     it 'accepts rollout values from 0 to 100' do
-      [0, 1, 50, 99, 100].each do |value|
+      [ 0, 1, 50, 99, 100 ].each do |value|
         env_flag = build(:environment_feature_flag, environment: environment, feature_flag: feature_flag, updated_by: user, rollout: value)
         expect(env_flag).to be_valid, "Expected rollout #{value} to be valid"
       end
@@ -99,7 +99,7 @@ RSpec.describe EnvironmentFeatureFlag, type: :model do
 
     it 'allows same feature flag in different environments' do
       environment2 = create(:environment, project: project)
-      
+
       env_flag1 = create(:environment_feature_flag, environment: environment, feature_flag: feature_flag, updated_by: user)
       env_flag2 = create(:environment_feature_flag, environment: environment2, feature_flag: feature_flag, updated_by: user)
 
@@ -109,7 +109,7 @@ RSpec.describe EnvironmentFeatureFlag, type: :model do
 
     it 'allows different feature flags in same environment' do
       feature_flag2 = create(:feature_flag, project: project)
-      
+
       env_flag1 = create(:environment_feature_flag, environment: environment, feature_flag: feature_flag, updated_by: user)
       env_flag2 = create(:environment_feature_flag, environment: environment, feature_flag: feature_flag2, updated_by: user)
 
@@ -147,7 +147,7 @@ RSpec.describe EnvironmentFeatureFlag, type: :model do
 
     it 'creates a valid environment feature flag' do
       env_flag = create(:environment_feature_flag, environment: environment, feature_flag: feature_flag, updated_by: user)
-      
+
       expect(env_flag).to be_persisted
       expect(env_flag.environment).to eq(environment)
       expect(env_flag.feature_flag).to eq(feature_flag)

@@ -23,21 +23,21 @@ module Admin
 
     def destroy
       @environment = @project.environments.find(params[:id])
-    
+
       if @environment.protected?
         redirect_to admin_project_path(@project),
           alert: "Protected environments cannot be deleted",
           status: :see_other
         return
       end
-    
+
       @environment.archive!
-    
+
       redirect_to admin_project_path(@project),
         notice: "Environment deleted",
         status: :see_other
     end
-    
+
 
     private
 

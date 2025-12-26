@@ -40,7 +40,7 @@ module Admin
     def revoke
       @api_key = @environment.environment_api_keys.find(params[:id])
       @api_key.update!(revoked_at: Time.current)
-      
+
       redirect_to admin_project_environment_environment_api_keys_path(
         @project,
         @environment
@@ -60,4 +60,3 @@ module Admin
     end
   end
 end
-

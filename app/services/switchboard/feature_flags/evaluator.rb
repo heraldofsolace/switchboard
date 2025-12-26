@@ -50,7 +50,7 @@ module Switchboard
           .find_by(
             projects:     { key: project_key },
             environments: { key: environment_key },
-            feature_flags:{ key: flag_key }
+            feature_flags: { key: flag_key }
           )
       end
 

@@ -49,7 +49,7 @@ flags.each do |attrs|
     description: attrs[:description]
   )
 
-  [prod, staging].each do |env|
+  [ prod, staging ].each do |env|
     EnvironmentFeatureFlag.create!(
       environment: env,
       feature_flag: flag,

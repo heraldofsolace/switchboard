@@ -76,14 +76,14 @@ module Admin
       project     = @current_account.projects.find(params[:project_id])
       environment = project.environments.find(params[:environment_id])
       flag        = project.feature_flags.find(params[:id])
-    
+
       result = Switchboard::FeatureFlags::Evaluator.call(
         project_key: project.key,
         environment_key: environment.key,
         flag_key: flag.key,
         context: simulator_params
       )
-    
+
       render json: {
         value: result.value,
         reason: result.reason,
@@ -92,9 +92,9 @@ module Admin
         bucket: result.bucket
       }
     end
-    
+
     private
-    
+
     def simulator_params
       params.fetch(:context, {}).permit!.to_h
     end

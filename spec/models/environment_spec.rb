@@ -41,7 +41,7 @@ RSpec.describe Environment, type: :model do
     end
 
     it 'validates key format (lowercase letters, numbers, and underscores only)' do
-      valid_keys = ['production', 'staging', 'dev_env', 'test123', 'env_1']
+      valid_keys = [ 'production', 'staging', 'dev_env', 'test123', 'env_1' ]
       valid_keys.each do |key|
         environment = build(:environment, project: project, key: key)
         expect(environment).to be_valid, "Expected key '#{key}' to be valid"
@@ -49,7 +49,7 @@ RSpec.describe Environment, type: :model do
     end
 
     it 'rejects invalid key formats' do
-      invalid_keys = ['Production', 'staging-env', 'dev.env', 'test env', 'env@1', 'env#1']
+      invalid_keys = [ 'Production', 'staging-env', 'dev.env', 'test env', 'env@1', 'env#1' ]
       invalid_keys.each do |key|
         environment = build(:environment, project: project, key: key)
         expect(environment).not_to be_valid, "Expected key '#{key}' to be invalid"
@@ -68,7 +68,7 @@ RSpec.describe Environment, type: :model do
     it 'allows same key in different projects' do
       project2 = create(:project, account: account)
       create(:environment, project: project, key: 'production')
-      
+
       environment2 = build(:environment, project: project2, key: 'production')
       expect(environment2).to be_valid
     end
@@ -168,7 +168,7 @@ RSpec.describe Environment, type: :model do
 
     it 'creates a valid environment' do
       environment = create(:environment, project: project)
-      
+
       expect(environment).to be_persisted
       expect(environment.project).to eq(project)
       expect(environment.name).to be_present
@@ -182,7 +182,7 @@ RSpec.describe Environment, type: :model do
 
     it 'destroys associated environment_api_keys when destroyed' do
       api_key = create(:environment_api_key, environment: environment)
-      
+
       expect { environment.destroy }.to change { EnvironmentApiKey.count }.by(-1)
       expect(EnvironmentApiKey.exists?(api_key.id)).to be false
     end
@@ -208,7 +208,7 @@ RSpec.describe Environment, type: :model do
 
     it 'allows destruction when no environment_feature_flags exist' do
       api_key = create(:environment_api_key, environment: environment)
-      
+
       expect { environment.destroy }.to change { Environment.count }.by(-1)
       expect(Environment.exists?(environment.id)).to be false
     end

@@ -7,6 +7,6 @@ class FlagAuditEvent < ApplicationRecord
     created:      "created",
     updated:      "updated",
     rule_added:   "rule_added",
-    rule_removed:"rule_removed"
+    rule_removed: "rule_removed"
   }, validate: true
 end

@@ -31,7 +31,7 @@ RSpec.describe User, type: :model do
 
     it 'validates email uniqueness (from Devise)' do
       create(:user, account: account, email: 'test@example.com')
-      
+
       duplicate = build(:user, account: account, email: 'test@example.com')
       expect(duplicate).not_to be_valid
       expect(duplicate.errors[:email]).to be_present
@@ -40,7 +40,7 @@ RSpec.describe User, type: :model do
     it 'allows same email in different accounts' do
       account2 = create(:account)
       create(:user, account: account, email: 'test@example.com')
-      
+
       user2 = build(:user, account: account2, email: 'test@example.com')
       # Note: Devise validates email uniqueness globally, not scoped to account
       # So this might still fail depending on Devise configuration
@@ -146,7 +146,7 @@ RSpec.describe User, type: :model do
     it 'can reset password with valid token' do
       user = create(:user, account: account)
       token = user.send_reset_password_instructions
-      
+
       user.reset_password('new_password123', 'new_password123')
       expect(user.valid_password?('new_password123')).to be true
     end
@@ -159,7 +159,7 @@ RSpec.describe User, type: :model do
 
     it 'creates a valid user' do
       user = create(:user, account: account)
-      
+
       expect(user).to be_persisted
       expect(user.account).to eq(account)
       expect(user.email).to be_present

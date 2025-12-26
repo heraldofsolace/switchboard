@@ -40,7 +40,7 @@ RSpec.describe Project, type: :model do
     end
 
     it 'validates key format (lowercase letters, numbers, and underscores only)' do
-      valid_keys = ['my_project', 'project_v2', 'test123', 'project_1']
+      valid_keys = [ 'my_project', 'project_v2', 'test123', 'project_1' ]
       valid_keys.each do |key|
         project = build(:project, account: account, key: key)
         expect(project).to be_valid, "Expected key '#{key}' to be valid"
@@ -48,7 +48,7 @@ RSpec.describe Project, type: :model do
     end
 
     it 'rejects invalid key formats' do
-      invalid_keys = ['MyProject', 'project-v2', 'test.project', 'project 1', 'project@1', 'project#1']
+      invalid_keys = [ 'MyProject', 'project-v2', 'test.project', 'project 1', 'project@1', 'project#1' ]
       invalid_keys.each do |key|
         project = build(:project, account: account, key: key)
         expect(project).not_to be_valid, "Expected key '#{key}' to be invalid"
@@ -67,7 +67,7 @@ RSpec.describe Project, type: :model do
     it 'allows same key in different accounts' do
       account2 = create(:account)
       create(:project, account: account, key: 'my_project')
-      
+
       project2 = build(:project, account: account2, key: 'my_project')
       expect(project2).to be_valid
     end
@@ -80,7 +80,7 @@ RSpec.describe Project, type: :model do
 
     it 'creates a valid project' do
       project = create(:project, account: account)
-      
+
       expect(project).to be_persisted
       expect(project.account).to eq(account)
       expect(project.name).to be_present
@@ -129,7 +129,7 @@ RSpec.describe Project, type: :model do
 
       expect { project.destroy }.to change { Environment.count }.by(-1)
         .and change { FeatureFlag.count }.by(-1)
-      
+
       expect(Environment.exists?(environment.id)).to be false
       expect(FeatureFlag.exists?(feature_flag.id)).to be false
     end

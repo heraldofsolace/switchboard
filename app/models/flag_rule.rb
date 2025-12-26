@@ -21,7 +21,7 @@ class FlagRule < ApplicationRecord
   def matches?(context)
     candidate = context[rule_type.to_sym]
     return false if candidate.blank?
-  
+
     case operator
     when "equals"
       candidate.to_s == value

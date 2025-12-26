@@ -89,8 +89,8 @@ RSpec.describe Account, type: :model do
 
   describe 'slug format' do
     it 'accepts valid slug formats' do
-      valid_slugs = ['test-account', 'test_account', 'test123', 'test-123-account']
-      
+      valid_slugs = [ 'test-account', 'test_account', 'test123', 'test-123-account' ]
+
       valid_slugs.each do |slug|
         account = build(:account, slug: slug)
         expect(account).to be_valid, "Expected slug '#{slug}' to be valid"

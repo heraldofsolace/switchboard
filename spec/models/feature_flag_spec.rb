@@ -14,7 +14,7 @@ RSpec.describe FeatureFlag, type: :model do
       feature_flag = create(:feature_flag, project: project)
       environment = create(:environment, project: project)
       user = create(:user, account: account)
-      
+
       env_flag1 = create(:environment_feature_flag, feature_flag: feature_flag, environment: environment, updated_by: user)
       env_flag2 = create(:environment_feature_flag, feature_flag: feature_flag, environment: create(:environment, project: project), updated_by: user)
 
@@ -30,7 +30,7 @@ RSpec.describe FeatureFlag, type: :model do
     end
 
     it 'validates key format (lowercase letters, numbers, and underscores only)' do
-      valid_keys = ['new_feature', 'checkout_v2', 'test123', 'feature_1']
+      valid_keys = [ 'new_feature', 'checkout_v2', 'test123', 'feature_1' ]
       valid_keys.each do |key|
         feature_flag = build(:feature_flag, project: project, key: key)
         expect(feature_flag).to be_valid, "Expected key '#{key}' to be valid"
@@ -38,7 +38,7 @@ RSpec.describe FeatureFlag, type: :model do
     end
 
     it 'rejects invalid key formats' do
-      invalid_keys = ['NewFeature', 'checkout-v2', 'test.feature', 'feature 1', 'feature@1', 'feature#1']
+      invalid_keys = [ 'NewFeature', 'checkout-v2', 'test.feature', 'feature 1', 'feature@1', 'feature#1' ]
       invalid_keys.each do |key|
         feature_flag = build(:feature_flag, project: project, key: key)
         expect(feature_flag).not_to be_valid, "Expected key '#{key}' to be invalid"
@@ -57,7 +57,7 @@ RSpec.describe FeatureFlag, type: :model do
     it 'allows same key in different projects' do
       project2 = create(:project, account: account)
       create(:feature_flag, project: project, key: 'new_feature')
-      
+
       feature_flag2 = build(:feature_flag, project: project2, key: 'new_feature')
       expect(feature_flag2).to be_valid
     end
@@ -106,7 +106,7 @@ RSpec.describe FeatureFlag, type: :model do
 
     it 'creates a valid feature flag' do
       feature_flag = create(:feature_flag, project: project)
-      
+
       expect(feature_flag).to be_persisted
       expect(feature_flag.project).to eq(project)
       expect(feature_flag.key).to be_present
@@ -130,7 +130,7 @@ RSpec.describe FeatureFlag, type: :model do
       environment1 = create(:environment, project: project)
       environment2 = create(:environment, project: project)
       user = create(:user, account: account)
-      
+
       env_flag1 = create(:environment_feature_flag, feature_flag: feature_flag, environment: environment1, updated_by: user)
       env_flag2 = create(:environment_feature_flag, feature_flag: feature_flag, environment: environment2, updated_by: user)
 
